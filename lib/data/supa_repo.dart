@@ -178,7 +178,7 @@ class SupaRepo implements Repo {
   Future<void> setLike(String id, bool v) async {
     final me = _requireMe();
     if (v) {
-      await _db.from('likes').upsert({'listing_id': id, 'user_id': me});
+      await _db.from('likes').upsert({'listing_id': id, 'user_id': me}, ignoreDuplicates: true);
     } else {
       await _db.from('likes').delete().eq('listing_id', id).eq('user_id', me);
     }
@@ -188,7 +188,7 @@ class SupaRepo implements Repo {
   Future<void> setSaved(String id, bool v) async {
     final me = _requireMe();
     if (v) {
-      await _db.from('saves').upsert({'listing_id': id, 'user_id': me});
+      await _db.from('saves').upsert({'listing_id': id, 'user_id': me}, ignoreDuplicates: true);
     } else {
       await _db.from('saves').delete().eq('listing_id', id).eq('user_id', me);
     }
@@ -354,6 +354,6 @@ class SupaRepo implements Repo {
 
   @override
   Future<void> blockUser(String userId) async {
-    await _db.from('blocks').upsert({'blocker_id': _requireMe(), 'blocked_id': userId});
+    await _db.from('blocks').upsert({'blocker_id': _requireMe(), 'blocked_id': userId}, ignoreDuplicates: true);
   }
 }

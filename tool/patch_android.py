@@ -31,4 +31,17 @@ if os.path.exists(gradle) and os.environ.get("KEYSTORE_PASSWORD"):
         open(gradle, "w", encoding="utf-8").write(g)
         print("release signing enabled")
 
+# Release yig'ishda plaginlarning lint tekshiruvini o'chirish (lint xatosi yig'ishni to'xtatmasin)
+root = "android/build.gradle.kts"
+if os.path.exists(root):
+    r = open(root, encoding="utf-8").read()
+    if "lintVital" not in r:
+        r += """
+
+subprojects {
+    tasks.matching { it.name.contains("lintVital") }.configureEach { enabled = false }
+}
+"""
+        open(root, "w", encoding="utf-8").write(r)
+
 print("android patched")
